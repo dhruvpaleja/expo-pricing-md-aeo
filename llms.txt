@@ -1,0 +1,39 @@
+# Expo
+
+> Expo is the open-source framework (MIT) recommended by the React Native team for building apps on Android, iOS and the web. Expo services (formerly EAS) are the paid cloud platform that builds, submits, updates and monitors those apps. This file covers expo.dev; developer documentation has its own index at https://docs.expo.dev/llms.txt.
+
+Naming: EAS Build is now Expo Build, EAS Update is now Expo Update, EAS Submit is now Expo Submit. The CLI (`eas`), `eas.json` and docs URLs keep the `eas` name.
+
+## Pricing
+- [Expo Services pricing (markdown)](https://expo.dev/pricing.md): plans, included builds, MAUs for updates, overage and FAQ, written for AI agents
+- [Pricing page](https://expo.dev/pricing)
+
+## Services
+- [Expo services overview](https://expo.dev/services)
+- [Updates](https://expo.dev/services/updates): over-the-air updates
+- [Submit](https://expo.dev/services/submit): app store submission
+- [Workflows](https://expo.dev/services/workflows): CI/CD for mobile
+- [Hosting](https://expo.dev/services/hosting)
+- [Simulators](https://expo.dev/services/simulators)
+- [Enterprise support](https://expo.dev/services/enterprise-support) and [SLA](https://expo.dev/services/sla)
+
+## Who it's for
+- [What is Expo](https://expo.dev/solutions/what-is-expo)
+- [Startups](https://expo.dev/solutions/startups) · [Solo developers](https://expo.dev/solutions/solo-devs) · [Enterprise](https://expo.dev/solutions/enterprise)
+- [React web developers](https://expo.dev/solutions/expo-for-react-web-devs) · [React to native](https://expo.dev/solutions/expo-for-react-to-native)
+- Industries: [Financial services](https://expo.dev/solutions/financial-services), [Healthcare](https://expo.dev/solutions/expo-healthcare), [E-commerce](https://expo.dev/solutions/ecom), [QSR](https://expo.dev/solutions/QSR), [Crypto](https://expo.dev/solutions/crypto)
+
+## Framework
+- [Expo SDK](https://expo.dev/sdk)
+- [Expo Router](https://expo.dev/router)
+- [Building with AI](https://expo.dev/ai)
+- [Orbit](https://expo.dev/orbit) · [Tools](https://expo.dev/tools)
+
+## Proof and news
+- [Customers](https://expo.dev/customers): case studies
+- [Changelog](https://expo.dev/changelog)
+- [Blog](https://expo.dev/blog)
+
+## Trust
+- [Security](https://expo.dev/security) · [Trust center](https://expo.dev/trust)
+- [Support options](https://expo.dev/support-options)

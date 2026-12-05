@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pricing.md, made findable: a concept for Expo</title>
+<meta name="description" content="Unsolicited concept by Dhruv Paleja: three small changes so AI agents find expo.dev/pricing.md.">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111113;--soft:#5d5f66;--line:#e6e6ea;--bg2:#f7f7f9;--accent:#4630eb;--ok:#127a3e;--bad:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 30px;border-bottom:1px solid var(--line)}
+.pill{display:inline-block;font-size:13px;font-weight:500;color:var(--accent);background:#efedfd;padding:4px 10px;border-radius:999px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.025em;margin:16px 0 12px}
+.lede{font-size:18px;color:var(--soft);max-width:700px}
+section{padding:38px 0;border-bottom:1px solid var(--line)}
+h2{font-size:24px;letter-spacing:-.015em;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 20px}
+.checks{display:grid;gap:10px}
+.check{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.check .i{font-weight:700}
+.check .i.bad{color:var(--bad)}.check .i.ok{color:var(--ok)}
+.check code,.mono{font-family:"JetBrains Mono",monospace;font-size:13.5px}
+.check .r{font-size:13px;color:var(--soft);white-space:nowrap}
+pre{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font:13px/1.55 "JetBrains Mono",monospace;margin:0}
+.step{margin-bottom:24px}
+.step h3{font-size:17px;margin:0 0 6px}
+.step p{margin:0 0 10px;color:var(--soft)}
+a{color:var(--accent)}
+footer{padding:28px 0 48px;color:var(--soft);font-size:14px}
+@media (max-width:640px){.check{grid-template-columns:24px 1fr}.check .r{grid-column:2}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="pill">Concept for Expo · 5 Dec 2026</span>
+  <h1>You wrote pricing.md for AI agents. Agents can't find it.</h1>
+  <p class="lede">The pricing FAQ says "Point Claude, ChatGPT, or another AI agent at expo.dev/pricing.md". That only helps a human who reads the FAQ. A crawler or agent landing on expo.dev has no path to it. Three small changes fix that, and the same changes teach models the EAS → Expo services rename.</p>
+</div></header>
+
+<main class="wrap">
+<section>
+  <h2>What an agent sees today</h2>
+  <p class="sub">Checked 5 Dec 2026 with plain HTTP requests.</p>
+  <div class="checks">
+    <div class="check"><span class="i ok">✓</span><span><code>expo.dev/pricing.md</code> returns 200, <code>text/markdown</code></span><span class="r">good</span></div>
+    <div class="check"><span class="i ok">✓</span><span><code>robots.txt</code> sets <code>Content-Signal: ai-input=yes</code></span><span class="r">you want this</span></div>
+    <div class="check"><span class="i bad">✗</span><span><code>expo.dev/llms.txt</code> returns 404 (docs.expo.dev has one, the marketing site doesn't)</span><span class="r">no index</span></div>
+    <div class="check"><span class="i bad">✗</span><span><code>/pricing</code> has no <code>&lt;link rel="alternate" type="text/markdown"&gt;</code> in its head</span><span class="r">no pointer</span></div>
+    <div class="check"><span class="i bad">✗</span><span><code>sitemap.xml</code> lists 494 URLs, including <code>/pricing</code>, but not <code>/pricing.md</code></span><span class="r">not crawled</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>The fix</h2>
+  <p class="sub">About an hour of work in the website repo.</p>
+  <div class="step"><h3>1 · Add <span class="mono">expo.dev/llms.txt</span></h3>
+    <p>A drop-in draft built from your sitemap, with pricing.md first and the EAS rename stated up top: <a href="llms.txt">llms.txt</a> (2.3 KB). It links to docs.expo.dev/llms.txt for developer docs, so the two don't overlap.</p>
+<pre># Expo
+
+&gt; Expo is the open-source framework (MIT) recommended by the React Native team
+&gt; for building apps on Android, iOS and the web. Expo services (formerly EAS)
+&gt; are the paid cloud platform that builds, submits, updates and monitors those apps.
+
+## Pricing
+- [Expo Services pricing (markdown)](https://expo.dev/pricing.md): plans, included
+  builds, MAUs for updates, overage and FAQ, written for AI agents
+...</pre></div>
+  <div class="step"><h3>2 · Point to it from the page</h3>
+    <p>In the <span class="mono">/pricing</span> route's metadata (Next.js App Router):</p>
+<pre>export const metadata = {
+  alternates: {
+    types: { 'text/markdown': 'https://expo.dev/pricing.md' },
+  },
+};
+// renders: &lt;link rel="alternate" type="text/markdown" href="https://expo.dev/pricing.md"&gt;</pre></div>
+  <div class="step"><h3>3 · Put it in the sitemap</h3>
+<pre>&lt;url&gt;&lt;loc&gt;https://expo.dev/pricing.md&lt;/loc&gt;&lt;/url&gt;
+&lt;url&gt;&lt;loc&gt;https://expo.dev/llms.txt&lt;/loc&gt;&lt;/url&gt;</pre></div>
+  <div class="step"><h3>Then measure it</h3>
+    <p>Filter server logs for GPTBot, ClaudeBot, PerplexityBot and OAI-SearchBot on <span class="mono">/pricing.md</span> and <span class="mono">/llms.txt</span>. Hits before vs after is the experiment readout; a monthly check of what ChatGPT and Claude answer to "how much does EAS Build cost" tells you whether the rename has landed.</p></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>Made by <b>Dhruv Paleja</b>, Mumbai, remote. 5 years of development (React/Next.js, NestJS) and 2 years of SEO. <a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a> · <a href="https://github.com/dhruvpaleja">github.com/dhruvpaleja</a></p>
+  <p>Unsolicited concept by Dhruv Paleja, not affiliated with Expo (650 Industries). Page names and wording are taken from expo.dev for illustration.</p>
+</div></footer>
+</body>
+</html>
